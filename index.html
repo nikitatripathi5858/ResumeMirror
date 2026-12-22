@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResumeMirror: build and check your resume</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Public+Sans:wght@400;600&family=Source+Serif+4:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><b>ResumeMirror</b><a href="#home">Home</a><a href="#sample">Sample</a><a href="#build">Build resume</a><a href="#check">Check score</a></nav>
+<main>
+<section data-page="home"><div class="cols hero"><div><h1>Applying, but not hearing back?</h1><p class="lead">See what to fix in your resume before you send it. Free, no sign-up, and your resume stays in your browser.</p><a class="btn main" href="#check">Check my resume</a><a class="btn" href="#build">Build a new one</a></div>
+<div class="demo"><input type="checkbox" id="flip"> <label for="flip">Show the improved line</label><p class="before"><s>Responsible for</s> making a website for the college.</p><p class="after"><mark>Built</mark> a college event website used by <mark>400 students</mark>.</p><small>An example. Only use numbers that are true for you.</small></div></div>
+<h2>How can we help today?</h2><div class="cols"><a class="panel choice" href="#sample"><h3>I don’t know what a good resume looks like</h3><p>Start with the standard layout.</p><strong>See the sample</strong></a><a class="panel choice" href="#check"><h3>I’m applying for a particular job</h3><p>Paste its description and find the missing keywords.</p><strong>Match my resume</strong></a></div></section>
+<section data-page="sample"><h1>This is what your resume will look like</h1><p>The words are examples. Yours replace them as you type.</p><div id="sample" class="paper"></div><a class="btn" href="#build">Fill in my details</a></section>
+<section data-page="build"><h1>Build your resume</h1><div class="cols"><div class="panel"><div class="tabs" id="tabs"></div><div id="form"></div>
+<button id="back">Back</button><button id="next">Next</button><button id="clear">Clear all</button></div>
+<div><div id="preview" class="paper"></div><button id="pdf">Save as PDF</button><button id="send">Check this resume</button></div></div></section>
+<section data-page="check"><h1>Check your resume</h1><div class="cols"><div class="panel">
+<label for="file">1. Upload a PDF, Word (.docx) or TXT, or paste below</label><input type="file" id="file" accept=".pdf,.docx,.txt"><div id="msg" role="status"></div>
+<textarea id="cv" rows="10" aria-label="Resume text"></textarea><button id="human">Plain-language rewrite</button><button id="undo">Undo</button>
+<label for="role">2. Target role</label><select id="role"></select>
+<label for="jd">Job description (best results)</label><textarea id="jd" rows="5"></textarea><button id="run">Check my score</button></div>
+<div class="panel" id="out" aria-live="polite">Your score and changes will appear here.</div></div></section>
+<p style="text-align:center">© 2026 Nikita Tripathi. All rights reserved.</p></main><div id="print" class="paper"></div><script src="data.js"></script><script src="app.js"></script><script>new MutationObserver(()=>{const s=document.getElementById("score");if(s){const n=+s.textContent;s.style.setProperty("--p",n);s.style.setProperty("--tone",n>=75?"#157f5b":n>=50?"#c98a00":"#d62f4b")}}).observe(document.getElementById("out"),{childList:true})</script></body></html>
